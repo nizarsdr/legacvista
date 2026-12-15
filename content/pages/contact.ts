@@ -1,6 +1,6 @@
 import type { Localized } from "@/lib/types";
 
-/** Contact page copy. PLACEHOLDER: telephone and office hours.. */
+/** Contact page copy. PLACEHOLDER: telephone and office hours. */
 export const contactPage = {
   title: { en: "Contact" } as Localized,
   intro: {

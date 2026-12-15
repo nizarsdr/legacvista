@@ -2,7 +2,7 @@ import type { Community } from "@/lib/types";
 
 /**
  * Communities. Coordinates are public, community-level reference points.
- * Lines are short factual descriptions (PLACEHOLDER copy; Arabic needs review).
+ * Lines are short factual descriptions (PLACEHOLDER copy).
  */
 export const communities: Community[] = [
   {

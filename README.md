@@ -11,7 +11,7 @@ npm run dev        # http://localhost:3000 → redirects to /en
 npm run build      # static generation of every locale route
 ```
 
-Design rules, palette, type and motion: see [CLAUDE.md](./CLAUDE.md). Internal design reference: `/en/system`.
+Design rules: [CLAUDE.md](./CLAUDE.md). Design decisions, checks and the placeholder list: [HANDOVER.md](./HANDOVER.md). Internal design reference: `/en/system`.
 
 ## Structure
 
