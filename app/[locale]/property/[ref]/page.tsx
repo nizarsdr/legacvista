@@ -95,7 +95,7 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
         <div className="grid-12 mt-10 items-end gap-y-8 md:mt-16">
           <div className="col-span-4 md:col-span-8">
             <Link href={href(locale, "/collection")} className="label link-wipe text-muted">
-              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {P.back}
+              <span aria-hidden="true">←</span> {P.back}
             </Link>
             <h1 className="display mt-6 text-display-l">
               {p.title[locale]}

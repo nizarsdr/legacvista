@@ -3,7 +3,7 @@
 Website for LegaC Vista Properties: exceptional residences and select commercial property in Dubai,
 Abu Dhabi and Ras Al Khaimah. Part of the LegaC group.
 
-Next.js (App Router) · TypeScript · Tailwind CSS v4. English (the RTL foundations for Arabic are kept).
+Next.js (App Router) · TypeScript · Tailwind CSS v4. English.
 
 ```bash
 npm install

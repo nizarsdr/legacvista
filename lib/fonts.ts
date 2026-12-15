@@ -14,33 +14,3 @@ export const latin = localFont({
   display: "swap",
   fallback: ["Helvetica Neue", "Arial", "sans-serif"],
 });
-
-/** Arabic: IBM Plex Sans Arabic, limited to the Arabic ranges so Latin falls through to the grotesk. */
-export const arabic = localFont({
-  src: [
-    { path: "../app/fonts/ibm-plex-sans-arabic-arabic-300-normal.woff2", weight: "300" },
-    { path: "../app/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2", weight: "400" },
-    { path: "../app/fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2", weight: "500" },
-  ],
-  variable: "--font-arabic",
-  display: "swap",
-  preload: false, // only fetched where Arabic text appears
-  declarations: [
-    {
-      prop: "unicode-range",
-      value: "U+0600-06FF, U+0750-077F, U+0870-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E, U+2010-2011, U+204F, U+2E41",
-    },
-  ],
-  // No metric fallback here: an Arial fallback would also catch Latin glyphs on
-  // Arabic pages. System Arabic fallbacks sit at the end of --font-sans instead.
-  adjustFontFallback: false,
-});
-
-export const mono = localFont({
-  src: "../app/fonts/ibm-plex-mono-latin-400-normal.woff2",
-  weight: "400",
-  variable: "--font-mono-src",
-  display: "swap",
-  preload: false,
-  fallback: ["ui-monospace", "Menlo", "monospace"],
-});

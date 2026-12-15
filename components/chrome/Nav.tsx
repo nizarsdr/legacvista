@@ -16,7 +16,6 @@ type NavProps = {
 /**
  * Fixed minimal bar: wordmark at the inline start, sections and language at the
  * inline end. Below 64rem the sections move into a full-screen navy overlay.
- * Everything uses logical properties, so the bar mirrors in Arabic.
  */
 export function Nav({ locale, t }: NavProps) {
   const pathname = usePathname() ?? "";

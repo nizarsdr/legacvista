@@ -5,8 +5,8 @@ import type { PlateId } from "@/content/plates";
  * "property" type): swap content/properties.ts for a fetch and keep this type.
  */
 
-/** Text per locale. Arabic is optional while the site is English only. */
-export type Localized = { en: string; ar?: string };
+/** Text per locale (the site is English only). */
+export type Localized = { en: string };
 export type EmirateId = "dubai" | "abu-dhabi" | "rak";
 export type PropertyType = "apartment" | "penthouse" | "villa" | "plot" | "commercial";
 export type CompletionStatus = "ready" | "off-plan";

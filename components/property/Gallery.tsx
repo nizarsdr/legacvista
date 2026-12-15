@@ -9,7 +9,7 @@ import { pad } from "@/lib/format";
 /**
  * Plates: a lead image and a row of secondary ones. Each opens a full-screen
  * lightbox on a native <dialog> (focus is trapped and Escape closes it for
- * free). Arrow keys step through; in Arabic the arrows follow reading order.
+ * free). Arrow keys step through.
  */
 export function Gallery({ plates, alt, refCode, t }: { plates: Plate[]; alt: string; refCode: string; t: Dictionary["property"]["plates"] }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -28,9 +28,8 @@ export function Gallery({ plates, alt, refCode, t }: { plates: Plate[]; alt: str
     const d = dialog.current;
     if (!d) return;
     const onKey = (e: KeyboardEvent) => {
-      const rtl = document.documentElement.dir === "rtl";
-      if (e.key === "ArrowRight") step(rtl ? -1 : 1);
-      if (e.key === "ArrowLeft") step(rtl ? 1 : -1);
+      if (e.key === "ArrowRight") step(1);
+      if (e.key === "ArrowLeft") step(-1);
     };
     const onClose = () => opener.current?.focus();
     d.addEventListener("keydown", onKey);
@@ -81,10 +80,10 @@ export function Gallery({ plates, alt, refCode, t }: { plates: Plate[]; alt: str
           </div>
           <div className="frame flex h-16 shrink-0 items-center justify-between border-t border-rule-inverse">
             <button type="button" onClick={() => step(-1)} className="label link-wipe" aria-label={t.prev}>
-              <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {t.prev}
+              <span aria-hidden="true">←</span> {t.prev}
             </button>
             <button type="button" onClick={() => step(1)} className="label link-wipe" aria-label={t.next}>
-              {t.next} <span aria-hidden="true" className="inline-block rtl:-scale-x-100">→</span>
+              {t.next} <span aria-hidden="true">→</span>
             </button>
           </div>
         </div>

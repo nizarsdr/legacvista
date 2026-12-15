@@ -8,8 +8,7 @@ precise, calm, expensive. **Restraint is the brief.**
 ## Concept
 
 A real company site first: a conventional home page, real content pages, listings presented as clear data
-sheets (floor, orientation, view, area, charges, title). English only for now; the locale segment and RTL
-foundations are kept so Arabic can be added back.
+sheets (floor, orientation, view, area, charges, title). The site is in English.
 
 ## Palette (closed: Tailwind defaults are reset in `app/globals.css`)
 
@@ -28,12 +27,9 @@ foundations are kept so Arabic can be added back.
 ## Typography
 
 - Latin: Neue Haas Grotesk (licence pending) → **Inter Tight** stand-in → Helvetica Neue → Arial. No serif.
-- Arabic (kept for a later Arabic version): IBM Plex Sans Arabic.
 - Display: light (300), tight tracking (-0.03em). Scale tokens `text-display-xl/l/m`, `text-lead`, `text-body`, `text-small`.
 - Labels: `.label`, small uppercase, tracking 0.12em, weight 500.
 - Tabular numerals everywhere (set on `body`).
-- Arabic: no letter-spacing, no uppercase, looser leading (handled globally). Latin islands inside Arabic
-  pages get `lang="en"` (keeps tracking) and `<bdi>` or `dir="ltr"` where order matters.
 
 ## Grid and details
 
@@ -81,6 +77,5 @@ rounded-pill buttons, drop shadows, purple/blue "AI" gradients, countdown banner
 
 - Next.js 16 App Router, TypeScript strict, Tailwind v4 (tokens in `app/globals.css`), `proxy.ts` for locale redirect.
 - Routes under `app/[locale]` (en only for now), statically generated. `PageProps` / `LayoutProps` are global generated types.
-- Logical CSS properties only (`ms-`, `pe-`, `start-`, `border-s`), never left/right.
 - `npm run build` must pass; review screenshots at 1440 and 390 after every change.
 - `node scripts/export-logo.mjs` regenerates the outlined logo files in `public/brand/`.

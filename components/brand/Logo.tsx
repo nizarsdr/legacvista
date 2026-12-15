@@ -5,7 +5,6 @@ import { Mark } from "./Mark";
  * Set in the site grotesk with wide tracking. Colour follows currentColor:
  * navy on light grounds, white on navy.
  *
- * The wordmark is always Latin and LTR, including on Arabic pages (dir="ltr").
  * Standalone outlined SVG files (navy and white) are in public/brand/.
  */
 type LogoProps = {

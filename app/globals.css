@@ -6,8 +6,6 @@
  */
 @import "tailwindcss";
 
-@custom-variant rtl (&:where([dir="rtl"], [dir="rtl"] *));
-@custom-variant ltr (&:where([dir="ltr"], [dir="ltr"] *));
 @custom-variant dark-section (&:where(.theme-dark, .theme-dark *));
 
 @theme {
@@ -28,8 +26,7 @@
   --color-muted: #2a3f5a;
 
   /* Type: licensed Neue Haas Grotesk goes first once its files are added. */
-  --font-sans: "Neue Haas Grotesk Display Pro", var(--font-latin), var(--font-arabic), "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  --font-mono: var(--font-mono-src), var(--font-arabic), ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font-sans: "Neue Haas Grotesk Display Pro", var(--font-latin), "Inter Tight", "Helvetica Neue", Arial, sans-serif;
 
   /* Fluid type scale */
   --text-display-xl: clamp(2.5rem, 5.5vw, 5.5rem);
@@ -120,24 +117,6 @@
     border: 0;
     border-block-start: 1px solid var(--color-rule);
   }
-
-  /*
-   * Arabic: no letter-spacing (it breaks the joins), no uppercase, slightly
-   * looser leading because Arabic glyphs are taller than the Latin x-height.
-   */
-  [lang="ar"] {
-    --font-sans: var(--font-arabic), "Neue Haas Grotesk Display Pro", var(--font-latin), "IBM Plex Sans Arabic", "Noto Sans Arabic", Tahoma, sans-serif;
-    font-family: var(--font-sans);
-    --text-display-xl--line-height: 1.12;
-    --text-display-l--line-height: 1.18;
-    --text-display-m--line-height: 1.3;
-    --text-lead--line-height: 1.75;
-    --text-body--line-height: 1.85;
-  }
-  /* Latin islands inside Arabic pages (the wordmark, references) carry lang="en" and keep their tracking. */
-  [lang="ar"] *:not(:lang(en)) {
-    letter-spacing: 0 !important;
-  }
 }
 
 @layer components {
@@ -169,11 +148,6 @@
     text-transform: uppercase;
     font-weight: 500;
   }
-  [lang="ar"] .label:not(:lang(en)) {
-    text-transform: none;
-    font-size: 0.8125rem;
-    font-weight: 500;
-  }
 
   /* Figures: the grotesk with tabular numerals. */
   .mono {
@@ -188,7 +162,7 @@
     font-feature-settings: "tnum" 0, "kern" 1;
   }
 
-  /* Wipe underline: draws from the inline start, retracts toward the inline end. */
+  /* Wipe underline: draws from the left, retracts to the right. */
   .link-wipe {
     background-image: linear-gradient(currentColor, currentColor);
     background-repeat: no-repeat;
@@ -202,14 +176,6 @@
   .link-wipe[aria-current="page"] {
     background-size: 100% 1px;
     background-position: 0% 100%;
-  }
-  [dir="rtl"] .link-wipe {
-    background-position: 0% 100%;
-  }
-  [dir="rtl"] .link-wipe:hover,
-  [dir="rtl"] .link-wipe:focus-visible,
-  [dir="rtl"] .link-wipe[aria-current="page"] {
-    background-position: 100% 100%;
   }
 
   /* Square-cornered hairline button. No pills, no shadows. */
@@ -277,9 +243,6 @@
   color: inherit;
   transition: border-color 500ms var(--ease-vista);
 }
-[dir="rtl"] .select-line {
-  background-position: left 0.1rem center;
-}
 .select-line:hover,
 .select-line:focus-visible {
   border-color: var(--color-navy);
@@ -338,10 +301,6 @@
 .index-row:hover > td:first-child,
 .index-row:focus-within > td:first-child {
   box-shadow: inset 2px 0 0 var(--color-steel);
-}
-[dir="rtl"] .index-row:hover > td:first-child,
-[dir="rtl"] .index-row:focus-within > td:first-child {
-  box-shadow: inset -2px 0 0 var(--color-steel);
 }
 @media (max-width: 47.99rem) {
   .index-row > td:first-child { box-shadow: none !important; }

@@ -8,4 +8,4 @@ export type Block =
   | { ul: string[] }
   | { ol: string[] };
 
-export type LocalizedBlocks = Record<Locale, Block[]> & { ar?: Block[] };
+export type LocalizedBlocks = Record<Locale, Block[]>;

@@ -55,7 +55,7 @@ function North({ x, y, orientation, label }: { x: number; y: number; orientation
       <g transform={`rotate(${-orientation})`}>
         <path d="M0 -22 L6 6 L0 2 L-6 6 Z" fill="currentColor" />
       </g>
-      <text y="44" textAnchor="middle" fontSize="16" className="font-mono">{label}</text>
+      <text y="44" textAnchor="middle" fontSize="16">{label}</text>
     </g>
   );
 }

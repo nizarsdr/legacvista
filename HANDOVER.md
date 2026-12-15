@@ -38,8 +38,7 @@ filters kept in the URL so a search can be shared.
 - The disclaimer and the separation from LegaC Capital AG are in the footer on every page.
 - Licence numbers are never invented: placeholders stay visible in [brackets].
 
-**Language.** English only, at your request. The `/en` URL segment, right-to-left CSS and the Arabic
-font are kept, so Arabic can be added back with a dictionary and page copy.
+**Language.** English only, at your request. Pages live under `/en/`.
 
 ## Checks (final pass)
 

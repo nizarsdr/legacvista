@@ -4,14 +4,13 @@
  * route, hreflang tag and the switcher pick it up.
  */
 /**
- * The site is English only for now. The locale segment and the RTL foundations
- * (dir attribute, logical CSS, Arabic font) are kept so Arabic can be added back.
+ * The site is in English. URLs keep a locale segment (/en/...).
  */
 export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
-export const localeMeta: Record<Locale, { dir: "ltr" | "rtl"; label: string; name: string; htmlLang: string }> = {
+export const localeMeta: Record<Locale, { dir: "ltr"; label: string; name: string; htmlLang: string }> = {
   en: { dir: "ltr", label: "EN", name: "English", htmlLang: "en" },
 };
 

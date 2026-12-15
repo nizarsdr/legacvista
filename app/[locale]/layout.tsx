@@ -6,7 +6,7 @@ import { Nav } from "@/components/chrome/Nav";
 import { GridOverlay } from "@/components/grid/GridOverlay";
 import { getDictionary } from "@/content/dictionaries";
 import { site } from "@/content/site";
-import { arabic, latin, mono } from "@/lib/fonts";
+import { latin } from "@/lib/fonts";
 import { dirOf, isLocale, localeMeta, locales } from "@/lib/i18n";
 import { alternates } from "@/lib/seo";
 
@@ -51,7 +51,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
     <html
       lang={localeMeta[locale].htmlLang}
       dir={dirOf(locale)}
-      className={`${latin.variable} ${arabic.variable} ${mono.variable}`}
+      className={latin.variable}
     >
       <body>
         <a href="#main" className="sr-only-focusable label fixed start-4 top-4 z-[100] bg-navy px-4 py-3 text-white">
