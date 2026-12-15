@@ -7,8 +7,9 @@ precise, calm, expensive. **Restraint is the brief.**
 
 ## Concept
 
-"Vista" is the view, and in the UAE the view is height. Everything is organised around elevation,
-light and the vertical axis. Every property is presented by its floor, its orientation and what it sees.
+A real company site first: a conventional home page, real content pages, listings presented as clear data
+sheets (floor, orientation, view, area, charges, title). English only for now; the locale segment and RTL
+foundations are kept so Arabic can be added back.
 
 ## Palette (closed: Tailwind defaults are reset in `app/globals.css`)
 
@@ -27,8 +28,7 @@ light and the vertical axis. Every property is presented by its floor, its orien
 ## Typography
 
 - Latin: Neue Haas Grotesk (licence pending) → **Inter Tight** stand-in → Helvetica Neue → Arial. No serif.
-- Arabic: **IBM Plex Sans Arabic** (300/400/500), limited by unicode-range so Latin falls through to the grotesk.
-- Mono (coordinates, floors, references): IBM Plex Mono.
+- Arabic (kept for a later Arabic version): IBM Plex Sans Arabic.
 - Display: light (300), tight tracking (-0.03em). Scale tokens `text-display-xl/l/m`, `text-lead`, `text-body`, `text-small`.
 - Labels: `.label`, small uppercase, tracking 0.12em, weight 500.
 - Tabular numerals everywhere (set on `body`).
@@ -37,53 +37,28 @@ light and the vertical axis. Every property is presented by its floor, its orien
 
 ## Grid and details
 
-- Strict 12-column grid (`.grid-12`, 4 columns below 48rem) inside `.frame` (fluid margins, 2560px cap).
-- 1px hairlines; tabular section numbers (`SectionHead`); `+` crosshairs on grid intersections (`Crosshair`).
-- Persistent vertical scale ruler on the inline-start edge (Stage 2), mirrored in RTL.
-- Square corners. Hairline buttons (`.btn-line`). Wipe underlines (`.link-wipe`).
+- 12-column grid (`.grid-12`, 4 columns below 48rem) inside `.frame` (fluid margins, 2560px cap).
+- 1px hairlines only to separate rows of data. Square corners. Hairline buttons (`.btn-line`), wipe underlines.
 - Shift + G overlays the grid in the browser.
 
-## Motion
+## Motion (owner feedback: "the scrolling effect is annoying, it doesn't feel like a realistic company")
 
-- GSAP + ScrollTrigger + Lenis. Easing `cubic-bezier(0.22, 1, 0.36, 1)` (`ease-vista`), 0.8–1.4s.
-- Nothing bouncy, no springs, no overshoot. Mirror direction-dependent motion in RTL.
-- Respect `prefers-reduced-motion`: no preloader, no smooth scroll, reveals become plain fades.
-- Simplify effects on mobile.
+- None beyond short hover transitions and the lightbox fade. No smooth scrolling, scroll-linked effects,
+  pinned sections, preloader, reveals, self-drawing SVG, cursor, grain or marquee. GSAP and Lenis were removed.
+- One number where one is needed. No section numbers, counters, coordinates on display surfaces.
 
-## Restraint pass (owner feedback: "too many numbers, too many lines")
+## Components
 
-- One number where one is needed. No section numbers, counters, ticking data, coordinates or refs on display
-  surfaces; refs stay in the Index table and URLs.
-- Rules only to separate rows of data. No crosshair marks, no framed captions, no graticules.
-- Figures are set in the grotesk with tabular numerals (`.mono` now means that); no monospace face.
-- Drawings show their idea and nothing else: the section is an outline and one steel band; the plan names rooms
-  without areas; the map is coast and pin. No custom cursor.
-
-## Signature components (built)
-
-- Preloader: pure CSS, only on first visit (`html.intro-play` set by the inline head script); hero waits on `--intro`.
-- Hero: stills crossfade; advance is driven by the progress hairline's CSS animation end, so pause = pause the
-  animation. Starts paused for reduced motion. Corner data uses `<Tick>`.
-- Scale ruler: `ScaleRuler` in the layout; pages configure it with `<RulerConfig height floorHeight highlight />`.
-  Logical insets must resolve in the page direction: never put `dir="ltr"` on an absolutely positioned element.
-- Skyline selector: `content/skylines.ts` paths on a 480 × 160 grid, `pathLength=1`, drawn on intersection.
-- Cursor and grain: desktop only; difference blending so they read on every ground.
-- Split text: lines only, never characters (Arabic joins).
-- Collection rail: pinned with `gsap.matchMedia` only at lg+ with motion allowed; otherwise a native snap
-  scroller (`scroll-px` = page margin). Track moves +x in RTL.
-- Index: filter state lives in the URL (`?emirate=&community=&type=&beds=&price=&status=&sort=&dir=&view=`),
-  read on mount and written with `replaceState`. Row reordering uses GSAP Flip. Whole rows are links via a
-  stretched `::after`. Never put an absolutely positioned pseudo-element on a `<tr>` (Chromium gives it a
-  column); use an inset shadow on the first cell.
-- Property page: ruler height = building height, steel band = the unit's floor (RulerConfig highlight).
-- Self-drawing SVG: `.draw` + `pathLength="1"` inside `<DrawOnView>`. Never combine with
-  `vector-effect: non-scaling-stroke`, and never show such a drawing above 1:1 (cap `max-width` at the viewBox
-  width): Chrome then draws only part of the stroke. Dashed strokes use `.draw-fade` (the dash CSS overrides them).
-- Labels on drawings (plans, map) are HTML positioned in %, so they stay legible on phones. Drawings are physical:
-  wrap them in `[direction:ltr]`, use `left`, never logical insets.
-- View simulator: canvas, outlook data per listing (`Property.outlook`, PLACEHOLDER). Sun path is an equinox
-  approximation at 25° N: indicative only, and labelled so.
-- Distances are computed straight-line from community reference points (content/landmarks.ts). Never quote travel times.
+- `PropertyCard`: listing card (home, gallery). Shows the advertising permit.
+- Index (`IndexView`): filter state in the URL (`?emirate=&community=&type=&beds=&price=&status=&sort=&dir=&view=`),
+  table or gallery. Whole rows are links via a stretched `::after`. Never put an absolutely positioned
+  pseudo-element on a `<tr>` (Chromium gives it a column); use an inset shadow on the first cell.
+- Property page: data sheet, photographs (dialog lightbox), schematic plan, straight-line distances, building
+  note, enquiry form. Labels on the plan are HTML positioned in %; the drawing is physical (`[direction:ltr]`).
+- `EnquiryPanel`: listing enquiry, or with `subject` the general contact form. Formspree endpoints in
+  `content/site.ts`; while they contain "[", the form says it is not connected and sends nothing.
+- Long text (journal, legal) uses `Block[]` content rendered by `Prose`.
+- Distances are straight-line from community reference points (content/landmarks.ts). Never quote travel times.
 - Listings are only published through `lib/listings.ts`, which drops any property without a permit number.
 
 ## Banned
@@ -99,13 +74,13 @@ rounded-pill buttons, drop shadows, purple/blue "AI" gradients, countdown banner
 - Property information is indicative and subject to verification.
 - Every listing must display its advertising permit number (Trakheesi / DLD). **A listing must not go live without it.**
 - Never invent licence, ORN, permit or trade-licence numbers. Placeholders stay visibly bracketed.
-- All copy lives in `content/` (dictionaries per locale, typed). Arabic must keep the English shape.
+- Interface copy lives in `content/dictionaries/en.ts`; page copy in `content/pages/*.ts` and `content/journal.ts`.
 - The site is operated by LegaC Vista Properties and is separate from the investment activities of LegaC Capital AG.
 
 ## Tech
 
 - Next.js 16 App Router, TypeScript strict, Tailwind v4 (tokens in `app/globals.css`), `proxy.ts` for locale redirect.
-- Routes under `app/[locale]` (en, ar), statically generated. `PageProps` / `LayoutProps` are global generated types.
+- Routes under `app/[locale]` (en only for now), statically generated. `PageProps` / `LayoutProps` are global generated types.
 - Logical CSS properties only (`ms-`, `pe-`, `start-`, `border-s`), never left/right.
-- `npm run build` must pass; review screenshots at 1440 and 390 in EN and AR after every stage.
+- `npm run build` must pass; review screenshots at 1440 and 390 after every change.
 - `node scripts/export-logo.mjs` regenerates the outlined logo files in `public/brand/`.

@@ -2,9 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { gsap } from "gsap";
-import { Flip } from "gsap/Flip";
+import { PropertyCard } from "./PropertyCard";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Dictionary } from "@/content/dictionaries/en";
 import { plate } from "@/content/plates";
 import { href, type Locale } from "@/lib/i18n";
@@ -12,7 +11,6 @@ import { applyFilters, priceBands, refToSlug, sortListings, type Filters, type S
 import { view } from "@/lib/listingView";
 import type { Community, EmirateId, Property, PropertyType } from "@/lib/types";
 
-gsap.registerPlugin(Flip);
 
 type Props = {
   locale: Locale;
@@ -21,12 +19,12 @@ type Props = {
   t: { listing: Dictionary["listing"]; index: Dictionary["index"]; emirates: Dictionary["emirates"] };
 };
 
-type Mode = "table" | "map" | "gallery";
+type Mode = "table" | "gallery";
 const EMIRATES: EmirateId[] = ["dubai", "abu-dhabi", "rak"];
 const TYPES: PropertyType[] = ["apartment", "penthouse", "villa", "plot", "commercial"];
 const BEDS = ["0", "1", "2", "3", "4", "5+"];
 const SORT_KEYS: SortKey[] = ["ref", "community", "type", "size", "price"];
-const MODES: Mode[] = ["table", "map", "gallery"];
+const MODES: Mode[] = ["table", "gallery"];
 const FILTER_KEYS = ["emirate", "community", "type", "beds", "price", "status"] as const;
 
 function readURL(): { f: Filters; sort: SortKey; dir: "asc" | "desc"; mode: Mode } {
@@ -48,7 +46,6 @@ function readURL(): { f: Filters; sort: SortKey; dir: "asc" | "desc"; mode: Mode
  * 04 Index: the whole collection as a table, with filters, sorting and three
  * views. State lives in the URL (shareable, back-button friendly) and is
  * applied after hydration, so the server renders the full, unfiltered table.
- * Rows move to their new places with GSAP Flip; new rows fade in.
  */
 export function IndexView({ locale, listings, communities, t }: Props) {
   const L = t.listing;
@@ -57,8 +54,6 @@ export function IndexView({ locale, listings, communities, t }: Props) {
   const [sort, setSort] = useState<SortKey>("ref");
   const [dir, setDir] = useState<"asc" | "desc">("asc");
   const [mode, setMode] = useState<Mode>("table");
-  const listRef = useRef<HTMLElement>(null);
-  const flipState = useRef<Flip.FlipState | null>(null);
 
   useEffect(() => {
     const s = readURL();
@@ -80,26 +75,7 @@ export function IndexView({ locale, listings, communities, t }: Props) {
   const results = useMemo(() => sortListings(applyFilters(listings, f), sort, dir, nameOf), [listings, f, sort, dir, nameOf]);
   const communityOptions = communities.filter((c) => !f.emirate || c.emirate === f.emirate);
 
-  // Capture positions before state changes, animate after.
-  const capture = () => {
-    const items = listRef.current?.querySelectorAll("[data-flip]");
-    if (items?.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) flipState.current = Flip.getState(items);
-  };
-  useLayoutEffect(() => {
-    const state = flipState.current;
-    if (!state) return;
-    flipState.current = null;
-    Flip.from(state, {
-      duration: 0.8,
-      ease: "expo.out",
-      absolute: false,
-      nested: true,
-      onEnter: (els) => gsap.fromTo(els, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", stagger: 0.04 }),
-    });
-  }, [results, mode]);
-
   const set = (patch: Partial<Filters>) => {
-    capture();
     setF((prev) => {
       const next = { ...prev, ...patch };
       // a community outside the chosen emirate no longer applies
@@ -109,16 +85,11 @@ export function IndexView({ locale, listings, communities, t }: Props) {
     });
   };
   const sortBy = (key: SortKey) => {
-    capture();
     if (key === sort) setDir((d) => (d === "asc" ? "desc" : "asc"));
     else { setSort(key); setDir("asc"); }
   };
   const active = FILTER_KEYS.some((k) => f[k]);
 
-  // Hover preview that follows the pointer over table rows (desktop only).
-  const [preview, setPreview] = useState<{ ref: string; x: number; y: number } | null>(null);
-  const fine = useRef(false);
-  useEffect(() => { fine.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches; }, []);
 
   const SortTh = ({ k, label, className = "" }: { k: SortKey; label: string; className?: string }) => (
     <th scope="col" aria-sort={sort === k ? (dir === "asc" ? "ascending" : "descending") : "none"} className={`py-3 font-normal ${className.includes("text-end") ? "" : "pe-4 text-start"} ${className}`}>
@@ -185,14 +156,14 @@ export function IndexView({ locale, listings, communities, t }: Props) {
           </p>
           <div className="flex flex-wrap items-center gap-6">
             {active && (
-              <button type="button" className="label link-wipe min-h-11" onClick={() => { capture(); setF({}); }}>
+              <button type="button" className="label link-wipe min-h-11" onClick={() => setF({})}>
                 {I.reset}
               </button>
             )}
             <div className="flex items-center gap-3">
               <span className="label text-muted">{I.view}</span>
               <div className="seg">
-                {(["table", "map", "gallery"] as const).map((m) => (
+                {(["table", "gallery"] as const).map((m) => (
                   <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{I.views[m]}</button>
                 ))}
               </div>
@@ -202,11 +173,11 @@ export function IndexView({ locale, listings, communities, t }: Props) {
       </section>
 
       {/* Results */}
-      <section ref={listRef} className="mt-6">
+      <section className="mt-6">
         {results.length === 0 && <p className="border-t border-rule py-16 text-lead text-muted">{I.empty}</p>}
 
         {mode === "table" && results.length > 0 && (
-          <table className="w-full border-collapse text-small" onMouseLeave={() => setPreview(null)}>
+          <table className="w-full border-collapse text-small">
             <caption className="sr-only">{I.title}</caption>
             <thead className="max-md:sr-only">
               <tr className="border-b border-rule-strong">
@@ -225,10 +196,7 @@ export function IndexView({ locale, listings, communities, t }: Props) {
                 return (
                   <tr
                     key={p.ref}
-                    data-flip
-                    data-flip-id={p.ref}
                     className="index-row border-b border-rule max-md:grid max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-1 max-md:py-4"
-                    onMouseMove={(e) => fine.current && setPreview({ ref: p.ref, x: e.clientX, y: e.clientY })}
                   >
                     <td className="py-4 pe-4 ps-3 max-md:p-0">
                       <Link href={href(locale, `/property/${refToSlug(p.ref)}`)} className="row-link mono" lang="en">
@@ -259,55 +227,18 @@ export function IndexView({ locale, listings, communities, t }: Props) {
 
         {mode === "gallery" && results.length > 0 && (
           <ul className="grid-12 gap-y-12">
-            {results.map((p) => {
-              const v = view(p, L, locale);
-              const img = plate(p.plates.main);
-              return (
-                <li key={p.ref} data-flip data-flip-id={p.ref} className="col-span-4">
-                  <Link href={href(locale, `/property/${refToSlug(p.ref)}`)} className="group block">
-                    <div className="relative aspect-[4/3] overflow-hidden bg-navy">
-                      <Image src={img.src} alt={p.title[locale]} fill sizes="(min-width: 48rem) 33vw, 100vw" placeholder="blur" blurDataURL={img.blurDataURL} className="object-cover transition-transform duration-[1400ms] ease-vista group-hover:scale-[1.03]" />
-                    </div>
-                    <div className="mt-3 flex items-baseline justify-between border-b border-rule pb-2">
-                      <span className="mono" lang="en"><bdi>{p.ref}</bdi></span>
-                      <span className="label text-muted">{v.type}</span>
-                    </div>
-                    <h3 className="mt-3 text-lead">{p.title[locale]}</h3>
-                    <p className="mt-1 text-small text-muted">{v.community}</p>
-                    <p className="mono mt-3 flex justify-between"><bdi lang="en">{v.sqft}</bdi><bdi lang="en">{v.price}</bdi></p>
-                  </Link>
-                </li>
-              );
-            })}
+            {results.map((p) => (
+              <li key={p.ref} className="col-span-4">
+                <PropertyCard p={p} locale={locale} L={L} />
+              </li>
+            ))}
           </ul>
         )}
 
-        {mode === "map" && (
-          <div className="flex min-h-[40vh] items-center justify-center border border-rule">
-            <p className="max-w-[40ch] text-center text-small text-muted">{I.mapNote}</p>
-          </div>
-        )}
 
         <p className="mt-8 text-small text-muted">{L.indicative}</p>
       </section>
 
-      {/* Pointer-following preview of the hovered row */}
-      {mode === "table" && preview && (() => {
-        const p = listings.find((x) => x.ref === preview.ref);
-        if (!p) return null;
-        const img = plate(p.plates.main);
-        return (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none fixed left-0 top-0 z-[70] hidden w-[18rem] lg:block"
-            style={{ transform: `translate3d(${preview.x + 28}px, ${preview.y - 100}px, 0)` }}
-          >
-            <div className="relative aspect-[3/2] overflow-hidden border border-navy bg-navy">
-              <Image src={img.src} alt="" fill sizes="18rem" className="object-cover" />
-            </div>
-          </div>
-        );
-      })()}
     </div>
   );
 }

@@ -32,15 +32,15 @@
   --font-mono: var(--font-mono-src), var(--font-arabic), ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Fluid type scale */
-  --text-display-xl: clamp(3.25rem, 10.5vw, 11.5rem);
-  --text-display-xl--line-height: 0.9;
-  --text-display-xl--letter-spacing: -0.035em;
-  --text-display-l: clamp(2.5rem, 6vw, 6.5rem);
-  --text-display-l--line-height: 0.95;
-  --text-display-l--letter-spacing: -0.03em;
-  --text-display-m: clamp(1.75rem, 3.2vw, 3.25rem);
-  --text-display-m--line-height: 1.06;
-  --text-display-m--letter-spacing: -0.025em;
+  --text-display-xl: clamp(2.5rem, 5.5vw, 5.5rem);
+  --text-display-xl--line-height: 1.02;
+  --text-display-xl--letter-spacing: -0.03em;
+  --text-display-l: clamp(2rem, 4vw, 4rem);
+  --text-display-l--line-height: 1.05;
+  --text-display-l--letter-spacing: -0.025em;
+  --text-display-m: clamp(1.5rem, 2.4vw, 2.375rem);
+  --text-display-m--line-height: 1.15;
+  --text-display-m--letter-spacing: -0.02em;
   --text-lead: clamp(1.125rem, 1.35vw, 1.375rem);
   --text-lead--line-height: 1.45;
   --text-lead--letter-spacing: -0.01em;
@@ -66,7 +66,7 @@
   --breakpoint-2xl: 120rem;
 }
 
-/* Layout tokens: margin follows the scale ruler; gutter for the 12-column grid. */
+/* Layout tokens: page margin and the gutter of the 12-column grid. */
 :root {
   --margin: clamp(1.25rem, 4.2vw, 5rem);
   --gutter: clamp(0.75rem, 1.6vw, 1.5rem);
@@ -74,13 +74,6 @@
   --max: 160rem; /* 2560px: content stops growing, margins absorb the rest */
   --focus: var(--color-navy);
   color-scheme: light;
-}
-
-/* Small screens: the hero headline scales with the viewport so it still dominates. */
-@media (max-width: 47.99rem) {
-  :root {
-    --text-display-xl: 17vw;
-  }
 }
 
 /* Inverted sections: navy ground, white type, steel focus and accents. */
@@ -182,9 +175,7 @@
     font-weight: 500;
   }
 
-  /* Monospace data: coordinates, floors, reference numbers. Always LTR digits. */
-  /* Figures: the grotesk with tabular numerals (the monospace face read as
-     too technical). */
+  /* Figures: the grotesk with tabular numerals. */
   .mono {
     font-family: var(--font-sans);
     font-variant-numeric: tabular-nums;
@@ -204,7 +195,7 @@
     background-size: 0% 1px;
     background-position: 100% 100%;
     padding-block-end: 0.15em;
-    transition: background-size 700ms var(--ease-vista);
+    transition: background-size 400ms var(--ease-vista);
   }
   .link-wipe:hover,
   .link-wipe:focus-visible,
@@ -230,8 +221,8 @@
     padding-inline: 1.25rem;
     border: 1px solid currentColor;
     transition:
-      background-color 600ms var(--ease-vista),
-      color 600ms var(--ease-vista);
+      background-color 250ms ease,
+      color 250ms ease;
   }
   .btn-line:hover {
     background: var(--color-navy);
@@ -264,222 +255,10 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Stage 2: intro, hero, skyline, grain, smooth scroll                 */
+/* Controls, index, property page                                      */
 /* ------------------------------------------------------------------ */
 
-:root {
-  --skyline-h: 13rem;
-  /* Delay before the hero reveals: waits for the preloader on a first visit. */
-  --intro: 0.15s;
-}
-html.intro-play {
-  --intro: 1.3s;
-}
-
-/* Lenis */
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-stopped {
-  overflow: clip;
-}
-
-/* Preloader ------------------------------------------------------- */
-.preloader {
-  display: none;
-}
-html.intro-play .preloader {
-  display: block;
-  position: fixed;
-  inset: 0;
-  z-index: 120;
-  color: var(--color-white);
-  animation: preloader-out 0s linear 1.62s forwards;
-}
-.preloader-panel {
-  position: absolute;
-  inset-block: 0;
-  width: 50.5%;
-  background: var(--color-navy);
-  animation: shutter 0.6s var(--ease-vista) 1.02s forwards;
-}
-.preloader-panel--start {
-  inset-inline-start: 0;
-  --shutter-x: -100%;
-}
-.preloader-panel--end {
-  inset-inline-end: 0;
-  --shutter-x: 100%;
-}
-[dir="rtl"] .preloader-panel--start {
-  --shutter-x: 100%;
-}
-[dir="rtl"] .preloader-panel--end {
-  --shutter-x: -100%;
-}
-.preloader-line {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 1px;
-  height: 50%;
-  background: currentColor;
-  transform-origin: bottom;
-  transform: scaleY(0);
-  animation:
-    line-up 0.62s var(--ease-vista) forwards,
-    fade-out 0.25s linear 0.95s forwards;
-}
-.preloader-mark {
-  position: absolute;
-  left: 50%;
-  top: calc(50% - 3.875rem); /* the mark's south tick meets the line */
-  width: 3rem;
-  height: 4rem;
-  margin-left: -1.5rem;
-  animation: fade-out 0.25s linear 0.95s forwards;
-}
-.preloader-mark :is(circle, path) {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 0.5s var(--ease-vista) 0.45s forwards;
-}
-.preloader-point {
-  opacity: 0;
-  animation: fade-in 0.2s linear 0.78s forwards;
-}
-@keyframes line-up { to { transform: scaleY(1); } }
-@keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes fade-in { to { opacity: 1; } }
-@keyframes fade-out { to { opacity: 0; } }
-@keyframes shutter { to { transform: translateX(var(--shutter-x)); } }
-@keyframes preloader-out { to { visibility: hidden; } }
-
-/* Hero ------------------------------------------------------------ */
-.hero-still {
-  opacity: 0;
-  transform: scale(1.06);
-  transition:
-    opacity 1.8s var(--ease-vista),
-    transform 9s cubic-bezier(0.25, 0.1, 0.25, 1);
-}
-.hero-still.is-active {
-  opacity: 1;
-  transform: scale(1);
-}
-/* Masked line reveal: each line rises from behind its own baseline. */
-.reveal-line {
-  display: block;
-  overflow: hidden;
-  padding-block-end: 0.06em;
-  margin-block-end: -0.06em;
-}
-.reveal-line > span {
-  display: block;
-  transform: translateY(108%);
-  animation: rise 1.3s var(--ease-vista) forwards;
-  animation-delay: calc(var(--intro) + var(--i, 0) * 0.12s);
-}
-.reveal-fade {
-  opacity: 0;
-  animation: fade-in-up 1.2s var(--ease-vista) forwards;
-  animation-delay: calc(var(--intro) + 0.25s + var(--i, 0) * 0.1s);
-}
-@keyframes rise { to { transform: translateY(0); } }
-@keyframes fade-in-up {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: none; }
-}
-.hero-progress {
-  transform: scaleX(0);
-  animation-name: progress;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-@keyframes progress { to { transform: scaleX(1); } }
-
-/* Skyline selector ------------------------------------------------ */
-.skyline path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.6s var(--ease-vista);
-  transition-delay: var(--d, 0ms);
-}
-.skyline.is-drawn path {
-  stroke-dashoffset: 0;
-}
-.skyline-item {
-  transition: opacity 600ms var(--ease-vista);
-}
-.skyline:has(.skyline-item:is(:hover, :focus-visible)) .skyline-item:not(:hover, :focus-visible) {
-  opacity: 0.32;
-}
-.skyline-item svg {
-  transition: transform 900ms var(--ease-vista);
-}
-.skyline-item:is(:hover, :focus-visible) svg {
-  transform: translateY(-4px);
-}
-
-/* Split text lines */
-.split-line {
-  padding-block-end: 0.08em;
-}
-
-/* Grain ----------------------------------------------------------- */
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .grain {
-    animation: grain 1s steps(8) infinite;
-  }
-}
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  25% { transform: translate(-40px, 22px); }
-  50% { transform: translate(28px, -36px); }
-  75% { transform: translate(-18px, -54px); }
-  100% { transform: translate(46px, 30px); }
-}
-
-/* Reduced motion: everything visible at once, no intro. */
-@media (prefers-reduced-motion: reduce) {
-  .reveal-line > span,
-  .reveal-fade {
-    animation: none;
-    transform: none;
-    opacity: 1;
-  }
-  .hero-still {
-    transition: opacity 0.01ms;
-    transform: none;
-  }
-  .skyline path {
-    stroke-dashoffset: 0;
-    transition: none;
-  }
-}
-
-/* ------------------------------------------------------------------ */
-/* Stage 3: marquee, collection rail, index                            */
-/* ------------------------------------------------------------------ */
-.marquee-track {
-  animation: marquee 70s linear infinite;
-}
-[dir="rtl"] .marquee-track {
-  animation-name: marquee-rtl;
-}
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes marquee-rtl { to { transform: translateX(50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; flex-wrap: wrap; width: auto; }
-  .marquee-track > ul[aria-hidden] { display: none; }
-}
 
 /* Native selects in the house style: hairline, square, custom chevron. */
 .select-line {
@@ -582,59 +361,6 @@ html.intro-play .preloader {
   }
 }
 
-/* ---------- Stage 4: property page ---------- */
-
-/* Self-drawing strokes: pathLength="1" on the element; parent gets .is-drawn. */
-.draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1200ms var(--ease-vista) var(--d, 0ms);
-}
-.draw-fade {
-  opacity: 0;
-  transition: opacity 800ms var(--ease-vista) var(--d, 0ms);
-}
-.is-drawn .draw { stroke-dashoffset: 0; }
-.is-drawn .draw-fade { opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .draw { stroke-dashoffset: 0; transition: none; }
-  .draw-fade { opacity: 1; transition: none; }
-}
-
-/* Floor lines of the cross-section grow from the core outwards. */
-.floor-line {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scaleX(0);
-  transition: transform 900ms var(--ease-vista) var(--d, 0ms);
-}
-.is-drawn .floor-line { transform: scaleX(1); }
-@media (prefers-reduced-motion: reduce) {
-  .floor-line { transform: none; transition: none; }
-}
-
-/* Range input as a hairline with a square thumb. */
-.range-line {
-  appearance: none;
-  width: 100%;
-  height: 1.5rem;
-  background: transparent;
-  cursor: pointer;
-}
-.range-line::-webkit-slider-runnable-track { height: 1px; background: var(--color-rule-strong); }
-.range-line::-moz-range-track { height: 1px; background: var(--color-rule-strong); }
-.range-line::-webkit-slider-thumb {
-  appearance: none;
-  width: 0.75rem;
-  height: 0.75rem;
-  margin-top: calc(-0.375rem + 0.5px);
-  background: var(--color-navy);
-  border: 0;
-  border-radius: 0;
-}
-.range-line::-moz-range-thumb { width: 0.75rem; height: 0.75rem; background: var(--color-navy); border: 0; border-radius: 0; }
-.range-line:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
-
 /* Native <dialog> lightbox. */
 .lightbox {
   max-width: none;
@@ -665,3 +391,16 @@ html.intro-play .preloader {
 .field:focus { outline: none; border-bottom-color: var(--color-navy); box-shadow: 0 1px 0 0 var(--color-navy); }
 .field:user-invalid { border-bottom-style: dashed; }
 textarea.field { resize: vertical; min-height: 6.5rem; }
+
+/* Long-form text: journal articles, legal pages. */
+.prose {
+  max-width: 40rem;
+}
+.prose > * + * { margin-block-start: 1.25em; }
+.prose h2 { margin-block-start: 2.5em; font-size: var(--text-lead); line-height: var(--text-lead--line-height); font-weight: 500; }
+.prose h3 { margin-block-start: 2em; font-weight: 500; }
+.prose ul, .prose ol { padding-inline-start: 1.25em; }
+.prose ul { list-style: square; }
+.prose ol { list-style: decimal; }
+.prose li + li { margin-block-start: 0.5em; }
+.prose li::marker { color: var(--color-navy-2); }

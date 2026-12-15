@@ -3,18 +3,32 @@
 import { useId, useState } from "react";
 import type { Dictionary } from "@/content/dictionaries/en";
 import { site } from "@/content/site";
-import type { Locale } from "@/lib/i18n";
+import { href, type Locale } from "@/lib/i18n";
 
 type State = "idle" | "sending" | "sent" | "error" | "not-connected";
 
+type Props = {
+  locale: Locale;
+  t: Dictionary["property"]["enquiry"];
+  /** A listing enquiry: the reference and title are sent with the message. */
+  refCode?: string;
+  title?: string;
+  /** A general enquiry (contact page): a subject select, sent to the contact form. */
+  subject?: { label: string; options: Record<string, string> };
+  heading?: string;
+  intro?: string;
+};
+
 /**
- * Enquiry form for one listing. Posts to Formspree as JSON; the reference is
- * sent as a hidden field. A honeypot field catches simple bots. No tracking.
+ * Enquiry form. Posts to Formspree as JSON. A honeypot field catches simple
+ * bots. No tracking. Used for a single listing and, with `subject`, on the
+ * contact page.
  */
-export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; title: string; locale: Locale; t: Dictionary["property"]["enquiry"] }) {
+export function EnquiryPanel({ refCode, title, locale, t, subject, heading, intro }: Props) {
   const id = useId();
   const [state, setState] = useState<State>("idle");
-  const connected = !site.forms.enquiry.includes("[");
+  const endpoint = subject ? site.forms.contact : site.forms.enquiry;
+  const connected = !endpoint.includes("[");
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,10 +41,10 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
     }
     setState("sending");
     try {
-      const res = await fetch(site.forms.enquiry, {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, reference: refCode, listing: title, locale, _subject: `Enquiry ${refCode}` }),
+        body: JSON.stringify(refCode ? { ...data, reference: refCode, listing: title, locale, _subject: `Enquiry ${refCode}` } : { ...data, locale, _subject: `Contact: ${data.subject ?? ""}` }),
       });
       if (!res.ok) throw new Error(String(res.status));
       setState("sent");
@@ -46,8 +60,8 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
 
   return (
     <section aria-labelledby={`${id}-h`}>
-      <h2 id={`${id}-h`} className="text-lead">{t.title}</h2>
-      <p className="mt-2 text-small text-muted">{t.intro}</p>
+      <h2 id={`${id}-h`} className="text-lead">{heading ?? t.title}</h2>
+      <p className="mt-2 text-small text-muted">{intro ?? t.intro}</p>
       <form onSubmit={onSubmit} className="mt-6 grid gap-5" noValidate={false}>
         <div>
           <label htmlFor={`${id}-name`} className="label text-muted">{t.name}</label>
@@ -57,9 +71,19 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
           <label htmlFor={`${id}-email`} className="label text-muted">{t.email}</label>
           <input id={`${id}-email`} name="email" type="email" required autoComplete="email" className="field" dir="ltr" />
         </div>
+        {subject && (
+          <div>
+            <label htmlFor={`${id}-subject`} className="label text-muted">{subject.label}</label>
+            <select id={`${id}-subject`} name="subject" className="select-line">
+              {Object.entries(subject.options).map(([k, v]) => (
+                <option key={k} value={k}>{v}</option>
+              ))}
+            </select>
+          </div>
+        )}
         <div>
           <label htmlFor={`${id}-msg`} className="label text-muted">{t.message}</label>
-          <textarea id={`${id}-msg`} name="message" required className="field" defaultValue={t.messageDefault.replace("{ref}", refCode)} />
+          <textarea id={`${id}-msg`} name="message" required className="field" defaultValue={refCode ? t.messageDefault.replace("{ref}", refCode) : ""} />
         </div>
         {/* honeypot */}
         <div aria-hidden="true" className="absolute -start-[9999px] h-px w-px overflow-hidden">
@@ -72,8 +96,7 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
           <span>
             {t.consent.split(/(privacy policy|سياسة الخصوصية)/).map((part, i) =>
               /privacy policy|سياسة الخصوصية/.test(part) ? (
-                // Stage 5 turns the legal links into modals; until then they point at the footer anchors.
-                <a key={i} href="#privacy" className="link-wipe text-navy">{part}</a>
+                <a key={i} href={href(locale, "/legal#privacy")} className="link-wipe text-navy">{part}</a>
               ) : (
                 part
               ),
@@ -92,7 +115,7 @@ export function EnquiryPanel({ refCode, title, locale, t }: { refCode: string; t
           {status}
         </p>
       </form>
-      <p className="mt-2 text-small text-muted">{t.discretion}</p>
+      {!subject && <p className="mt-2 text-small text-muted">{t.discretion}</p>}
     </section>
   );
 }

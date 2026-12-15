@@ -1,6 +1,6 @@
 /**
  * English dictionary: the source of all interface copy.
- * Arabic (ar.ts) must keep exactly this shape; TypeScript enforces it.
+ * The site is English only; a second locale would add a dictionary of the same shape.
  *
  * Tone: Swiss restraint. Short factual sentences. Never "dream", "luxury
  * lifestyle", "once in a lifetime", exclamation marks or return claims.
@@ -24,7 +24,7 @@ const en = {
   },
 
   nav: {
-    collection: "Collection",
+    collection: "Properties",
     communities: "Communities",
     advisory: "Advisory",
     about: "About",
@@ -36,56 +36,43 @@ const en = {
 
   home: {
     hero: {
-      label: "UAE · Residences and select commercial property",
-      headline: ["A clear", "view."],
+      headline: "Residences and select commercial property in the UAE.",
       intro:
-        "A small number of apartments, penthouses, villas and plots in Dubai, Abu Dhabi and Ras Al Khaimah. Each one described by its floor, its orientation and what it sees.",
-      floor: "Floor",
-      of: "of",
-      faces: "Faces",
-      reference: "Reference",
-      orientation: "Orientation",
-      coordinates: "Coordinates",
-      pause: "Pause the slideshow",
-      play: "Play the slideshow",
-      plate: "Plate",
-      placeholderNote: "Placeholder plate. Photography to follow.",
+        "LegaC Vista Properties advises buyers and owners in Dubai, Abu Dhabi and Ras Al Khaimah. A Swiss-run brokerage, part of the LegaC group.",
+      primary: "View properties",
+      secondary: "Speak to an advisor",
     },
-    skyline: {
-      label: "Select an emirate",
-      hint: "Each skyline opens its part of the collection.",
-      view: "View properties",
-      count: "{n} properties",
+    intro: {
+      label: "About us",
+      title: "A small brokerage, run with Swiss care.",
+      body: "We list a limited number of properties and know each one in detail: the floor, the orientation, the view, the service charges, the title. One advisor stays with each client from the first conversation to the transfer.",
+      link: "More about us",
     },
-    approach: {
-      number: "02",
-      label: "Approach",
-      manifesto:
-        "In a vertical city, a property is defined by its height, its orientation and its view. We advise on few of them, and describe each one precisely.",
-      principles: [
-        {
-          title: "Clarity",
-          body: "Every property is set out as a data sheet: floor, orientation, view, area, charges and title. Figures are indicative and verified before any commitment.",
-        },
-        {
-          title: "Discretion",
-          body: "One advisor handles each enquiry, in confidence. Client names are not published and listings are not circulated without the owner's consent.",
-        },
-        {
-          title: "Long horizon",
-          body: "We work with owners and buyers over years, not campaigns. Legal, tax and financing questions go to independent counsel.",
-        },
-      ],
+    featured: { label: "Properties", title: "Current listings", viewAll: "View all properties" },
+    services: { label: "Advisory", title: "How we can help", link: "More about our advisory" },
+    communities: { label: "Communities", title: "Where we work", link: "All communities" },
+    journal: { label: "Journal", title: "Notes for buyers and owners", all: "All articles" },
+    contact: {
+      title: "Speak to an advisor",
+      body: "Tell us what you are looking for, or what you would like to sell. We reply within one working day.",
+      button: "Contact us",
     },
-    collection: {
-      number: "03",
-      label: "Collection",
-      title: "Selected properties",
-      intro: "A rotating selection from the collection. Each opens to its full data sheet.",
-      viewAll: "View the full index",
-      scrollHint: "Scroll",
-      stats: { properties: "Properties", emirates: "Emirates", communities: "Communities" },
-    },
+  },
+
+  journal: {
+    title: "Journal",
+    intro: "Short, practical notes on buying, selling and owning property in the UAE.",
+    read: "Read the article",
+    back: "All articles",
+    minutes: "{n} min read",
+    disclaimer: "General information only. Not legal, tax or financial advice. Check the current rules with counsel before acting.",
+    more: "More articles",
+  },
+
+  contactForm: {
+    interest: "Subject",
+    interests: { buying: "Buying", selling: "Selling", "off-plan": "Off-plan", other: "Something else" },
+    messageDefault: "",
   },
 
   listing: {
@@ -128,8 +115,8 @@ const en = {
   index: {
     number: "04",
     label: "Index",
-    title: "The collection",
-    intro: "Every property, set out as a table. Filter, sort, or switch to the gallery.",
+    title: "Properties",
+    intro: "Every property we currently list. Filter and sort the table, or switch to the gallery.",
     filters: "Filters",
     emirate: "Emirate",
     community: "Community",
@@ -142,8 +129,7 @@ const en = {
     reset: "Reset filters",
     priceBands: { lt5: "Under AED 5M", "5-15": "AED 5–15M", "15-30": "AED 15–30M", gt30: "Over AED 30M", request: "On request" },
     view: "View",
-    views: { table: "Table", map: "Map", gallery: "Gallery" },
-    mapNote: "The map view arrives with the map instrument in a later stage.",
+    views: { table: "Table", gallery: "Gallery" },
     results: "{n} of {total} properties",
     empty: "No property matches these filters.",
     sortBy: "Sort by {col}",
@@ -151,12 +137,10 @@ const en = {
 
   property: {
     number: "05",
-    back: "Index",
+    back: "All properties",
     sections: {
       data: "Data sheet",
-      plates: "Plates",
-      view: "View",
-      section: "Section",
+      plates: "Photographs",
       plan: "Plan",
       location: "Location",
       note: "Building",
@@ -164,30 +148,6 @@ const en = {
     hero: { facing: "Facing", elevation: "Elevation", coordinates: "Coordinates" },
     data: { views: "Views", plotSize: "Plot size", elevation: "Unit elevation", sqm: "m²" },
     plates: { open: "Open plate {n} of {total}", close: "Close", prev: "Previous plate", next: "Next plate", dialog: "Plates" },
-    view: {
-      intro: "The outlook from the main windows, drawn from the listing's bearing and elevation. Move the time and turn the dial.",
-      time: "Time of day",
-      bearing: "Bearing",
-      cardinals: { N: "N", E: "E", S: "S", W: "W" },
-      dial: "Compass dial: bearing of the view",
-      reset: "Reset to the main windows",
-      play: "Run the day",
-      pause: "Pause",
-      sun: "Sun",
-      belowHorizon: "Below the horizon",
-      azimuth: "Azimuth",
-      altitude: "Altitude",
-      note: "Schematic. Sun path for the equinox at 25° N. Indicative only.",
-      canvas: "Drawn panorama from the main windows, facing {dir}, at {time}.",
-    },
-    section: {
-      intro: "Where the unit sits in the building.",
-      ground: "Ground",
-      unit: "This unit",
-      storeys: "{n} storeys",
-      height: "{n} m",
-      note: "Schematic elevation. Floor heights averaged.",
-    },
     plan: {
       intro: "Arrangement of the rooms. The top edge is the window side.",
       levels: { main: "Plan", ground: "Ground floor", first: "First floor" },
@@ -206,8 +166,6 @@ const en = {
       intro: "Straight-line distances from the community reference point.",
       distance: "{n} km",
       straight: "Straight-line distance. Travel times vary.",
-      map: "Schematic map of the UAE coast with this property and the reference points.",
-      sea: "Arabian Gulf",
       enquire: "Enquire",
       thisProperty: "This property",
     },
@@ -251,16 +209,6 @@ const en = {
     NW: "north-west",
   },
 
-  ruler: {
-    label: "Elevation",
-    floor: "FL",
-  },
-
-  stub: {
-    label: "In preparation",
-    body: "This page is part of a later build stage.",
-  },
-
   footer: {
     offices: "Offices",
     sitemap: "Index",
@@ -277,7 +225,7 @@ const en = {
     disclaimer:
       "The information on this site is for general purposes only. It is not an offer, and it is not legal, tax or financial advice. Property details are indicative and subject to verification. This site is operated by LegaC Vista Properties and is separate from the investment activities of LegaC Capital AG.",
     rights: "All rights reserved.",
-    localTime: "Local time",
+    contact: "Contact",
   },
 
   system: {

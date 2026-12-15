@@ -40,3 +40,7 @@ export function formatArea(sqft: number) {
     sqm: `${new Intl.NumberFormat("en-GB").format(Math.round(sqftToSqm(sqft)))} m²`,
   };
 }
+
+/** "24 November 2026". Dates are ISO strings; formatted in UTC so server and client agree. */
+export const formatDate = (iso: string) =>
+  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));

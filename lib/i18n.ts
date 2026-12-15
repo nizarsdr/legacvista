@@ -3,13 +3,16 @@
  * Add a locale here, add its dictionary in content/dictionaries, and every
  * route, hreflang tag and the switcher pick it up.
  */
-export const locales = ["en", "ar"] as const;
+/**
+ * The site is English only for now. The locale segment and the RTL foundations
+ * (dir attribute, logical CSS, Arabic font) are kept so Arabic can be added back.
+ */
+export const locales = ["en"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
 
 export const localeMeta: Record<Locale, { dir: "ltr" | "rtl"; label: string; name: string; htmlLang: string }> = {
   en: { dir: "ltr", label: "EN", name: "English", htmlLang: "en" },
-  ar: { dir: "rtl", label: "عربي", name: "العربية", htmlLang: "ar" },
 };
 
 export function isLocale(value: string | undefined | null): value is Locale {
@@ -20,7 +23,7 @@ export function dirOf(locale: Locale) {
   return localeMeta[locale].dir;
 }
 
-/** Prefix an internal path with the locale: href("ar", "/collection") -> "/ar/collection". */
+/** Prefix an internal path with the locale: href("en", "/collection") -> "/en/collection". */
 export function href(locale: Locale, path = "/") {
   const clean = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `/${locale}${clean}`;

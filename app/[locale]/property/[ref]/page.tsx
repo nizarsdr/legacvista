@@ -3,20 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { RulerConfig } from "@/components/chrome/RulerConfig";
 import { SectionHead } from "@/components/grid/SectionHead";
-import { CoastMap, type MapPin } from "@/components/map/CoastMap";
-import { FadeUp } from "@/components/motion/SplitReveal";
-import { CrossSection } from "@/components/property/CrossSection";
 import { EnquiryPanel } from "@/components/property/EnquiryPanel";
 import { FloorPlan } from "@/components/property/FloorPlan";
 import { Gallery } from "@/components/property/Gallery";
-import { ViewSimulator } from "@/components/property/ViewSimulator";
 import { getDictionary } from "@/content/dictionaries";
 import { landmarks } from "@/content/landmarks";
 import { plate } from "@/content/plates";
-import { bearingToPoint8, formatNumber, pad, sqftToSqm } from "@/lib/format";
-import { distanceKm, EMIRATE_BOUNDS } from "@/lib/geo";
+import { bearingToPoint8, formatNumber, sqftToSqm } from "@/lib/format";
+import { distanceKm } from "@/lib/geo";
 import { planFor } from "@/lib/floorplan";
 import { href, isLocale, locales } from "@/lib/i18n";
 import { getListing, listings, refToSlug } from "@/lib/listings";
@@ -53,10 +48,8 @@ function Part({ label, id, intro, children }: { label: string; id: string; intro
 }
 
 /**
- * 05 Property page: the data sheet of one listing, with plates, the view
- * simulator, the building section, a schematic plan, the location, and the
- * enquiry panel. The scale ruler shows the building's height and the unit's
- * floor as a steel band.
+ * Property page: the data sheet of one listing, its photographs, a schematic
+ * plan, the location, a note on the building, and the enquiry panel.
  */
 export default async function PropertyPage({ params }: PageProps<"/[locale]/property/[ref]">) {
   const { locale, ref } = await params;
@@ -69,11 +62,6 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
   const main = plate(p.plates.main);
   const gallery = p.plates.gallery.map(plate);
 
-  // Geometry of the unit in its building
-  const floors = p.floors ?? 2;
-  const height = p.buildingHeight ?? floors * 4.5;
-  const fh = height / floors;
-  const elevation = p.floor ? p.floor * fh : p.type === "villa" ? 4 : 1.5;
   const facing = `${P.hero.facing} ${t.compass[bearingToPoint8(p.orientation)]}`;
 
   // Location
@@ -81,10 +69,6 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
     .map((l) => ({ ...l, km: distanceKm(p.coords, l.coords) }))
     .sort((a, b) => a.km - b.km)
     .slice(0, 3);
-  const pins: MapPin[] = [
-    ...listings.filter((o) => o.ref !== p.ref).map((o) => ({ id: o.ref, coords: o.coords, kind: "listing" as const })),
-    { id: p.ref, coords: p.coords, kind: "primary", label: p.ref },
-  ];
 
   // Prev / next in the collection
   const idx = listings.findIndex((o) => o.ref === p.ref);
@@ -105,12 +89,6 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
 
   return (
     <article>
-      <RulerConfig
-        height={Math.max(12, Math.round(height))}
-        floorHeight={Math.round(fh * 10) / 10}
-        highlight={p.floor ? { from: elevation - fh, to: elevation, label: `FL ${pad(p.floor)}` } : undefined}
-      />
-
       {/* Head */}
       <header className="frame pt-12 md:pt-20">
         <SectionHead label={v.community} />
@@ -119,8 +97,8 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
             <Link href={href(locale, "/collection")} className="label link-wipe text-muted">
               <span aria-hidden="true" className="inline-block rtl:-scale-x-100">←</span> {P.back}
             </Link>
-            <h1 className="display reveal-line mt-6 text-display-l">
-              <span>{p.title[locale]}</span>
+            <h1 className="display mt-6 text-display-l">
+              {p.title[locale]}
             </h1>
           </div>
           <p className="col-span-4 max-w-[40ch] text-lead text-muted md:col-span-4">{p.summary[locale]}</p>
@@ -133,19 +111,17 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
         </div>
       </header>
 
-      {/* Lead plate with corner data */}
+      {/* Lead image */}
       <figure className="frame mt-4">
-        <div className="relative">
         <div className="relative aspect-[4/3] overflow-hidden bg-navy md:aspect-[21/9]">
           <Image src={main.src} alt={p.title[locale]} fill priority sizes="100vw" placeholder="blur" blurDataURL={main.blurDataURL} className="object-cover" />
-        </div>
         </div>
       </figure>
 
       {/* Body: content and the enquiry column */}
       <div className="frame mt-20 md:mt-32">
         <div className="grid-12 gap-y-20">
-          <div className="col-span-4 grid gap-24 md:col-span-8 md:gap-36 lg:col-span-7">
+          <div className="col-span-4 grid gap-20 md:col-span-8 md:gap-28 lg:col-span-7">
             <Part label={P.sections.data} id="data">
               <dl className="max-w-[40rem]">
                 {rows.map(([k, val]) => (
@@ -167,25 +143,12 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
               <Gallery plates={gallery} alt={p.title[locale]} refCode={p.ref} t={P.plates} />
             </Part>
 
-            <Part label={P.sections.view} id="view" intro={P.view.intro}>
-              <ViewSimulator refCode={p.ref} orientation={p.orientation} elevation={elevation} outlook={p.outlook} t={P.view} compass={t.compass} views={L.views} />
-            </Part>
-
-            {p.type !== "plot" && (
-              <Part label={P.sections.section} id="section" intro={P.section.intro}>
-                <div className="max-w-[40rem]">
-                  <CrossSection p={p} t={P.section} />
-                </div>
-              </Part>
-            )}
-
             <Part label={P.sections.plan} id="plan" intro={P.plan.intro}>
               <FloorPlan plan={planFor(p)} orientation={p.orientation} t={P.plan} facing={floorplanFacing(p, facing)} />
             </Part>
 
             <Part label={P.sections.location} id="location" intro={P.location.intro}>
-              <CoastMap pins={pins} label={P.location.map} sea={P.location.sea} bounds={EMIRATE_BOUNDS[p.emirate]} />
-              <ul className="mt-8 max-w-[40rem]">
+              <ul className="max-w-[40rem] border-t border-rule">
                 {nearest.map((l) => (
                   <li key={l.id} className="flex items-baseline justify-between gap-4 border-b border-rule py-3.5 text-small">
                     <span>{l.name[locale]}</span>
@@ -197,7 +160,7 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
             </Part>
 
             <Part label={P.sections.note} id="note">
-              <FadeUp className="grid gap-8 md:grid-cols-8">
+              <div className="grid gap-8 md:grid-cols-8">
                 <p className="text-lead md:col-span-5">{p.note[locale]}</p>
                 <dl className="grid content-start gap-3 text-small md:col-span-3">
                   <div className="border-b border-rule pb-3">
@@ -213,7 +176,7 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
                     <dd className="mono mt-1" lang="en">{p.completion}</dd>
                   </div>
                 </dl>
-              </FadeUp>
+              </div>
             </Part>
           </div>
 
@@ -239,7 +202,7 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
           const q = o as typeof p;
           return (
             <Link key={i} href={href(locale, `/property/${refToSlug(q.ref)}`)} className={`group block py-8 ${i ? "border-s border-rule ps-[var(--gutter)] text-end" : "pe-[var(--gutter)]"}`}>
-              <span className="label text-muted">{label as string}</span>
+              <span className="label block text-muted">{label as string}</span>
               <span className="link-wipe mt-3 inline-block text-lead">{q.title[locale]}</span>
             </Link>
           );

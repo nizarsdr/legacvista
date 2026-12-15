@@ -6,7 +6,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { href, type Locale } from "@/lib/i18n";
 import type { Dictionary } from "@/content/dictionaries/en";
-import { LocaleSwitch } from "./LocaleSwitch";
 import { navItems } from "./navItems";
 
 type NavProps = {
@@ -91,8 +90,6 @@ export function Nav({ locale, t }: NavProps) {
               </ul>
             </nav>
 
-            <span aria-hidden="true" className="hidden h-4 w-px bg-rule-strong lg:block" />
-            <LocaleSwitch locale={locale} label={t.a11y.language} className="hidden sm:flex" />
 
             <button
               ref={toggleRef}
@@ -165,7 +162,6 @@ export function Nav({ locale, t }: NavProps) {
         </nav>
 
         <div className="frame flex shrink-0 items-center justify-between border-t border-rule py-5">
-          <LocaleSwitch locale={locale} label={t.a11y.language} />
           <span className="mono text-steel" lang="en" dir="ltr">
             25.2048° N · 55.2708° E
           </span>
