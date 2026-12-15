@@ -12,7 +12,8 @@ import type { Property } from "@/lib/types";
  * title, rooms and area, price, and the advertising permit (COMPLIANCE: every
  * advertised listing carries its permit number).
  */
-export function PropertyCard({ p, locale, L, sizes = "(min-width: 48rem) 33vw, 100vw" }: { p: Property; locale: Locale; L: Dictionary["listing"]; sizes?: string }) {
+export function PropertyCard({ p, locale, L, sizes = "(min-width: 48rem) 33vw, 100vw", level = 3 }: { p: Property; locale: Locale; L: Dictionary["listing"]; sizes?: string; level?: 2 | 3 }) {
+  const H = level === 2 ? "h2" : "h3";
   const v = view(p, L, locale);
   const img = plate(p.plates.main);
   const rooms = p.bedrooms === null ? v.type : `${v.type} · ${p.bedrooms === 0 ? L.studio : `${p.bedrooms} ${L.bedrooms.toLowerCase()}`}`;
@@ -22,7 +23,7 @@ export function PropertyCard({ p, locale, L, sizes = "(min-width: 48rem) 33vw, 1
         <Image src={img.src} alt={p.title[locale]} fill sizes={sizes} placeholder="blur" blurDataURL={img.blurDataURL} className="object-cover transition-opacity duration-300 group-hover:opacity-90" />
       </div>
       <p className="mt-4 text-small text-muted">{v.community}</p>
-      <h3 className="mt-1 text-lead group-hover:underline group-hover:underline-offset-4 group-hover:decoration-1">{p.title[locale]}</h3>
+      <H className="mt-1 text-lead group-hover:underline group-hover:underline-offset-4 group-hover:decoration-1">{p.title[locale]}</H>
       <p className="mt-2 text-small text-muted">
         {rooms} · <bdi lang="en">{v.sqft}</bdi>
       </p>

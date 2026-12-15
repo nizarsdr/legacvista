@@ -229,7 +229,7 @@ export function IndexView({ locale, listings, communities, t }: Props) {
           <ul className="grid-12 gap-y-12">
             {results.map((p) => (
               <li key={p.ref} className="col-span-4">
-                <PropertyCard p={p} locale={locale} L={L} />
+                <PropertyCard p={p} locale={locale} L={L} level={2} />
               </li>
             ))}
           </ul>

@@ -21,7 +21,7 @@ export default async function LegalPage({ params }: PageProps<"/[locale]/legal">
     <>
       <PageHeader title={legal.title[locale]} intro={legal.intro[locale]} />
       <div className="frame grid-12 gap-y-10 pb-24 pt-16 md:pb-32 md:pt-20">
-        <nav aria-label={legal.title[locale]} className="col-span-4 md:col-span-3">
+        <nav aria-label="On this page" className="col-span-4 md:col-span-3">
           <ul className="space-y-2 text-small md:sticky md:top-[calc(var(--nav-h)+2rem)]">
             {legal.sections.map((s) => (
               <li key={s.id}><a href={`#${s.id}`} className="link-wipe">{s.title[locale]}</a></li>

@@ -15,7 +15,7 @@ const en = {
 
   a11y: {
     skip: "Skip to content",
-    home: "LegaC Vista Properties, home",
+    home: "LegaC Vista Properties",
     primaryNav: "Primary",
     language: "Language",
     openMenu: "Open menu",
