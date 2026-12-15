@@ -62,6 +62,22 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
         </main>
         <Footer locale={locale} t={{ footer: t.footer, nav: t.nav }} />
+        {/* Structured data: the company and its offices. No licence numbers until they are issued. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "RealEstateAgent",
+              name: site.name,
+              url: `${site.url}/${locale}`,
+              email: site.contact.email,
+              areaServed: ["Dubai", "Abu Dhabi", "Ras Al Khaimah"],
+              parentOrganization: { "@type": "Organization", name: "LegaC Capital AG", url: site.group.url },
+              address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" },
+            }),
+          }}
+        />
         <GridOverlay />
       </body>
     </html>
