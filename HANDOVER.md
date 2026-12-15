@@ -7,7 +7,9 @@ Live preview: https://legac-vista.vercel.app (Vercel project `legac-vista`, depl
 
 **Direction.** A Swiss private bank crossed with an architecture monograph, then simplified twice on
 your feedback: first fewer numbers and lines, then no scroll effects, so it reads as a real company.
-What is left is a conventional site with a quiet, exact voice.
+What is left is a conventional site with a quiet, exact voice. LegaC Vista presents itself as a
+Swiss real estate house in the UAE. Character comes from place: each community has its own page on
+what it is like to live there, and the placeholder images are lit in warm Gulf light.
 
 **Palette.** Closed: navy #141C2B, navy-2 #2A3F5A, white, mist #F4F6F8, steel #9DB4CF. Tailwind's
 default colours are reset, so red, gold, purple and the like cannot be used by accident. Light pages on
@@ -52,7 +54,7 @@ font are kept, so Arabic can be added back with a dictionary and page copy.
 ## File structure
 
 ```
-app/[locale]/        home, collection, property/[ref], communities, advisory, about,
+app/[locale]/        home, collection, property/[ref], communities (+ [slug]), advisory, about,
                      journal (+ [slug]), contact, legal, system (internal design reference)
 app/sitemap.ts, robots.ts
 components/          brand (logo), chrome (nav, footer), page (header, prose),
@@ -84,8 +86,8 @@ its advertising permit number and the issuing authority (Abu Dhabi and Ras Al Kh
 marked "to confirm"), building and developer names, figures, and the developer's floor plan (the
 current plans are generated diagrams).
 
-**Imagery** (`content/plates.ts`): every photograph is a rendered placeholder, kept for now at your
-request. Team portraits are empty frames.
+**Imagery** (`content/plates.ts`): every photograph is a rendered placeholder (`npm run plates`),
+kept for now at your request. Team portraits are empty frames.
 
 **Copy to have checked**
 - Legal page (imprint, privacy, terms, cookies): a draft structure for UAE and Swiss counsel, with
@@ -93,4 +95,4 @@ request. Team portraits are empty frames.
   The page is excluded from search until approved.
 - Advisory process and the three journal articles describe UAE rules in general terms; to be verified
   with counsel.
-- Community descriptions and building notes: factual drafts.
+- Community profiles (`content/pages/communities.ts`) and building notes: factual drafts to check.

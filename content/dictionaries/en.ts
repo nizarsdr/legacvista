@@ -10,7 +10,7 @@ const en = {
     title: "LegaC Vista Properties",
     titleTemplate: "%s · LegaC Vista Properties",
     description:
-      "Exceptional residences and select commercial property in Dubai, Abu Dhabi and Ras Al Khaimah. A Swiss-run real estate house, part of the LegaC group.",
+      "A Swiss real estate house in the UAE: residences and select commercial property in Dubai, Abu Dhabi and Ras Al Khaimah. Part of the LegaC group.",
   },
 
   a11y: {
@@ -38,19 +38,19 @@ const en = {
     hero: {
       headline: "Residences and select commercial property in the UAE.",
       intro:
-        "LegaC Vista Properties advises buyers and owners in Dubai, Abu Dhabi and Ras Al Khaimah. A Swiss-run brokerage, part of the LegaC group.",
+        "LegaC Vista Properties is a Swiss real estate house in the UAE, advising buyers and owners in Dubai, Abu Dhabi and Ras Al Khaimah. Part of the LegaC group.",
       primary: "View properties",
       secondary: "Speak to an advisor",
     },
     intro: {
       label: "About us",
-      title: "A small brokerage, run with Swiss care.",
-      body: "We list a limited number of properties and know each one in detail: the floor, the orientation, the view, the service charges, the title. One advisor stays with each client from the first conversation to the transfer.",
+      title: "A Swiss real estate house in the UAE.",
+      body: "We bring Swiss standards to property in the Emirates: every listing verified before it is shown, every figure checked, and one advisor who stays with each client from the first conversation to the transfer of title.",
       link: "More about us",
     },
     featured: { label: "Properties", title: "Current listings", viewAll: "View all properties" },
     services: { label: "Advisory", title: "How we can help", link: "More about our advisory" },
-    communities: { label: "Communities", title: "Where we work", link: "All communities" },
+    communities: { label: "Communities", title: "Where we work", link: "All communities", read: "About {name}" },
     journal: { label: "Journal", title: "Notes for buyers and owners", all: "All articles" },
     contact: {
       title: "Speak to an advisor",

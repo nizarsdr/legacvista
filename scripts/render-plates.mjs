@@ -3,10 +3,12 @@
  *   node scripts/render-plates.mjs            # all plates
  *   node scripts/render-plates.mjs hero-marina # only the named ids
  *
- * Writes public/plates/<id>.webp and updates content/plates.generated.json with
+ * Writes public/plates/<id>-<hash>.webp (the hash busts image caches when a plate is
+ * re-rendered) and updates content/plates.generated.json with
  * dimensions and a tiny blur placeholder for next/image.
  * PLACEHOLDER: replace with commissioned photography; keep ids or update content.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -49,12 +51,16 @@ for (const spec of todo) {
   const t0 = Date.now();
   const dataUrl = await page.evaluate((s) => window.renderPlate(s), spec);
   const buf = Buffer.from(dataUrl.split(",")[1], "base64");
-  const file = path.join(root, "public/plates", `${spec.id}.webp`);
   // Re-encode for size; keep full resolution, next/image serves smaller widths.
-  await sharp(buf).webp({ quality: 82, effort: 6 }).toFile(file);
+  const out = await sharp(buf).webp({ quality: 82, effort: 6 }).toBuffer();
+  const name = `${spec.id}-${crypto.createHash("sha1").update(out).digest("hex").slice(0, 8)}.webp`;
+  const dir = path.join(root, "public/plates");
+  for (const f of fs.readdirSync(dir)) if (f === `${spec.id}.webp` || (f.startsWith(`${spec.id}-`) && f !== name)) fs.unlinkSync(path.join(dir, f));
+  const file = path.join(dir, name);
+  fs.writeFileSync(file, out);
   const blur = await sharp(buf).resize(16).webp({ quality: 40 }).toBuffer();
   manifest[spec.id] = {
-    src: `/plates/${spec.id}.webp`,
+    src: `/plates/${name}`,
     width: spec.width,
     height: spec.height,
     blurDataURL: `data:image/webp;base64,${blur.toString("base64")}`,

@@ -157,6 +157,9 @@ export default async function PropertyPage({ params }: PageProps<"/[locale]/prop
                 ))}
               </ul>
               <p className="mt-4 text-small text-muted">{P.location.straight}</p>
+              <Link href={href(locale, `/communities/${p.community}`)} className="link-wipe mt-6 inline-block text-small">
+                {t.home.communities.read.replace("{name}", v.community)} →
+              </Link>
             </Part>
 
             <Part label={P.sections.note} id="note">

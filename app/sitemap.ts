@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { communities } from "@/content/communities";
 import { articles } from "@/content/journal";
 import { site } from "@/content/site";
 import { locales } from "@/lib/i18n";
@@ -15,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/journal",
     "/contact",
     ...listings.map((p) => `/property/${refToSlug(p.ref)}`),
+    ...communities.map((c) => `/communities/${c.slug}`),
     ...articles.map((a) => `/journal/${a.slug}`),
   ];
   return locales.flatMap((l) => paths.map((p) => ({ url: `${site.url}/${l}${p}` })));

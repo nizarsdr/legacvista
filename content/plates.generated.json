@@ -1,58 +1,58 @@
 {
   "hero-downtown": {
-    "src": "/plates/hero-downtown.webp",
+    "src": "/plates/hero-downtown-51c664a1.webp",
     "width": 2400,
     "height": 1500,
-    "blurDataURL": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAACwAQCdASoQAAoAA4BaJaQAAuarr4AAAP6iJiY19PNMc16eQVAf3HKVZAAAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoQAAoAA4BaJYwCdAEOqPoAAPJxg7baVc4fa4VAa/vhlSW2NYkVj3F5uYAAAA==",
     "placeholder": true
   },
   "hero-marina": {
-    "src": "/plates/hero-marina.webp",
+    "src": "/plates/hero-marina-fa4b7892.webp",
     "width": 2400,
     "height": 1500,
-    "blurDataURL": "data:image/webp;base64,UklGRjQAAABXRUJQVlA4ICgAAADQAQCdASoQAAoAA4BaJZwCdAEOvAsIAAD+9qfNFCcJ65tHTM+TTbwA",
+    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAoAA4BaJYgCdAEO0GRyQMAA/ulYZOR3UVlGhVKknUMuBIAuVYu+chcSfKeVRTE1PTWeRq4A0LUi8mAAAA==",
     "placeholder": true
   },
   "hero-saadiyat": {
-    "src": "/plates/hero-saadiyat.webp",
+    "src": "/plates/hero-saadiyat-42d62494.webp",
     "width": 2400,
     "height": 1500,
-    "blurDataURL": "data:image/webp;base64,UklGRjwAAABXRUJQVlA4IDAAAADQAQCdASoQAAoAA4BaJZQCdAEO5FKYAAD3oLVp8YcLJNte4TwF8EwKRMfuXUROYAA=",
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAACwAQCdASoQAAoAA4BaJYwCdAEOqORYAPfTgWqQRqq5SthTrGgG3JJHZggfJlISMmk01GNMyf/IAA==",
     "placeholder": true
   },
   "hero-marjan": {
-    "src": "/plates/hero-marjan.webp",
+    "src": "/plates/hero-marjan-db604cfb.webp",
     "width": 2400,
     "height": 1500,
-    "blurDataURL": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAQCdASoQAAoAA4BaJZwAAud9WAAAAP52+WEn1EMoqClGjPSOXcs8kW6ZIAAA",
+    "blurDataURL": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAADQAQCdASoQAAoAA4BaJZACdAEOgs1f4AD+W3685HS+OwoCWk1BvABzRVmLBJ2IOKm2O2z4eQAAAA==",
     "placeholder": true
   },
   "prop-palm": {
-    "src": "/plates/prop-palm.webp",
+    "src": "/plates/prop-palm-4676a26b.webp",
     "width": 2400,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAADwAQCdASoQAAsAA4BaJZQCdADw6JOaPQAA+4eZmbb0d7Jd9r7CAJWtSTDz17kNOypUj/2ZzwTMFC596nyyNDpvE2wAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAQCdASoQAAsAA4BaJYwCdADGKEkAAPHrS7TrkoI8U5GG1qdaC1+7Fapq11QmQEKbTHrrh3i+uvs92TsAYe2hdVAEoyZqvjTYgrWpFardwAAA",
     "placeholder": true
   },
   "prop-businessbay": {
-    "src": "/plates/prop-businessbay.webp",
+    "src": "/plates/prop-businessbay-f5f64d6d.webp",
     "width": 2400,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAQAgCdASoQAAsAA4BaJZQCdAEOQ5vViKiAAP5ZTF4JyFFcHRBiwQSVQELZJtEuxQMZAA8ZcAA=",
+    "blurDataURL": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAQCdASoQAAsAA4BaJZgCdAEO5eoa0AD+zeSkhVTfw0sivR3T3bD0HyzZffqggtewupTuMmB54lK0mj4gAAAA",
     "placeholder": true
   },
   "prop-saadiyat-apt": {
-    "src": "/plates/prop-saadiyat-apt.webp",
+    "src": "/plates/prop-saadiyat-apt-cdf6f101.webp",
     "width": 2400,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAACwAQCdASoQAAsAA4BaJZwAAuXdq7wAAP52Q5HGgxn4oP0kg6fBOglDzRKJsKBTgQAAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAADQAQCdASoQAAsAA4BaJZgCdAEO9YxTAAD+kXODrfEI82MENgw9QD34D+5+wBTqMcOmcAk7ArET2lhs+IIoAA==",
     "placeholder": true
   },
   "prop-mina-plot": {
-    "src": "/plates/prop-mina-plot.webp",
+    "src": "/plates/prop-mina-plot-88725f5f.webp",
     "width": 2400,
     "height": 1600,
-    "blurDataURL": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAAAwAQCdASoQAAsAA4BaJZwAA3AA/uAupSakXDSBzueAAA==",
+    "blurDataURL": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAABwAQCdASoQAAsAA4BaJYgCdAGgAAD4V6/9PN/YTZB4zctV8TlDjGwgIwkiKGygTzQAAA==",
     "placeholder": true
   }
 }

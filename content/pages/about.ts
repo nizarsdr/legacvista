@@ -8,7 +8,7 @@ import type { Localized } from "@/lib/types";
 export const about = {
   title: { en: "About LegaC Vista Properties" } as Localized,
   intro: {
-    en: "A real estate brokerage for residences and select commercial property in Dubai, Abu Dhabi and Ras Al Khaimah. Run with Swiss management and part of the LegaC group.",
+    en: "A Swiss real estate house in the UAE, for residences and select commercial property in Dubai, Abu Dhabi and Ras Al Khaimah. Part of the LegaC group.",
   } as Localized,
 
   story: {
@@ -16,7 +16,7 @@ export const about = {
     paragraphs: {
       en: [
         "LegaC Vista Properties was set up to give buyers and owners in the UAE the kind of service they expect from a private bank: one advisor, a clear account of the facts, and discretion.",
-        "We keep our list of properties short. Before a property is published we check its title, its advertising permit, its service charges and, for off-plan units, the project's registration. Each listing then sets out what a buyer needs to compare it: the floor, the orientation, the view, the area and the costs of owning it.",
+        "We are selective about what we list. Before a property is published we check its title, its advertising permit, its service charges and, for off-plan units, the project's registration. Each listing then sets out what a buyer needs to compare it: the floor, the orientation, the view, the area and the costs of owning it.",
         "Our clients are residents of the UAE and buyers from abroad, many of them in Switzerland and the rest of Europe. We work in English and Arabic, and can arrange meetings in German and French.",
       ],
     } as Record<"en", string[]>,

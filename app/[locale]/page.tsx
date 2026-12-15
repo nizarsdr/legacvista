@@ -6,6 +6,7 @@ import { communities } from "@/content/communities";
 import { getDictionary } from "@/content/dictionaries";
 import { articles } from "@/content/journal";
 import { advisory } from "@/content/pages/advisory";
+import { profiles } from "@/content/pages/communities";
 import { plate } from "@/content/plates";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format";
@@ -44,7 +45,7 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
       {/* Hero */}
       <section className="relative isolate overflow-hidden bg-navy text-white">
         <Image src={hero.src} alt="" fill priority sizes="100vw" placeholder="blur" blurDataURL={hero.blurDataURL} className="-z-10 object-cover" />
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy/55" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-navy/40" />
         <div className="frame flex min-h-[34rem] flex-col justify-end pb-14 pt-24 md:min-h-[min(78svh,52rem)] md:pb-20">
           <h1 className="display max-w-[18ch] text-display-xl">{h.hero.headline}</h1>
           <p className="mt-6 max-w-[52ch] text-lead text-white/85">{h.hero.intro}</p>
@@ -100,29 +101,29 @@ export default async function Home({ params }: PageProps<"/[locale]">) {
         </ul>
       </section>
 
-      {/* Communities */}
+      {/* Communities: one per emirate */}
       <section aria-labelledby="h-communities" className="bg-white py-20 md:py-28">
         <div className="frame">
           <Head id="h-communities" label={h.communities.label} title={h.communities.title} link={{ href: href(locale, "/communities"), text: h.communities.link }} />
-          <div className="grid-12 mt-12 gap-y-10">
-            {emirates.map((e) => (
-              <div key={e} className="col-span-4">
-                <h3 className="label text-muted">{t.emirates[e]}</h3>
-                <ul className="mt-4 border-t border-rule">
-                  {communities
-                    .filter((c) => c.emirate === e)
-                    .map((c) => (
-                      <li key={c.slug} className="border-b border-rule">
-                        <Link href={href(locale, `/communities#${c.slug}`)} className="group flex items-baseline justify-between gap-4 py-4">
-                          <span className="text-lead group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{c.name[locale]}</span>
-                          <span aria-hidden="true" className="text-small text-muted">→</span>
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              </div>
-            ))}
-          </div>
+          <ul className="grid-12 mt-12 gap-y-12">
+            {emirates.map((e) => {
+              const c = communities.find((x) => x.emirate === e && profiles[x.slug])!;
+              const pr = profiles[c.slug]!;
+              const img = plate(pr.image);
+              return (
+                <li key={c.slug} className="col-span-4">
+                  <Link href={href(locale, `/communities/${c.slug}`)} className="group block">
+                    <div className="relative aspect-[4/5] overflow-hidden bg-navy">
+                      <Image src={img.src} alt="" fill sizes="(min-width: 48rem) 33vw, 100vw" placeholder="blur" blurDataURL={img.blurDataURL} className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" />
+                    </div>
+                    <p className="mt-4 text-small text-muted">{t.emirates[e]}</p>
+                    <h3 className="mt-1 text-lead group-hover:underline group-hover:decoration-1 group-hover:underline-offset-4">{c.name[locale]}</h3>
+                    <p className="mt-2 max-w-[40ch] text-muted">{pr.standfirst}</p>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
